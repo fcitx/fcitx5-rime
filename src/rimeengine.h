@@ -114,6 +114,11 @@ FCITX_CONFIGURATION(
                   : fcitx::KeyList{}};
     fcitx::Option<fcitx::KeyList> synchronize{
         this, "Synchronize", _("Synchronize"), {}};
+    // Android uses the sub-mode label on the space key rather than as a
+    // single-character status indicator.
+    Option<int, IntConstrain> schemaNameLabelLength{
+        this, "SchemaNameLabelLength", _("Maximum schema name label length"),
+        isAndroid() ? 2 : 1, IntConstrain(1, 32)};
     Option<bool> latinModeNameFromSchema{
         this, "LatinModeNameFromSchema",
         _("Use latin mode name defined in schema"), false};);
